@@ -1,1 +1,2 @@
 option('docs', type : 'boolean', value : false, description : 'generate documentation')
+option('build_python_module', type : 'boolean', value : false, description : 'build the Python module (wheel)')

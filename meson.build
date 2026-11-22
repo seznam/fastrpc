@@ -214,25 +214,40 @@ add_project_arguments(
   language: 'cpp'
 )
 
-lib = library(
-  'fastrpc',
-  sources: [sources, headers, frpc_version_h],
-  dependencies: dependecies,
-  include_directories: includes,
-  install: install_files,
-  version: shlib_version
-)
+if get_option('build_python_module')
+  # the module of the wheel links the core statically, so the wheel needs
+  # no libfastrpc.so
+  lib = static_library(
+    'fastrpc',
+    sources: [sources, headers, frpc_version_h],
+    dependencies: dependecies,
+    include_directories: includes,
+    install: false,
+  )
+else
+  lib = library(
+    'fastrpc',
+    sources: [sources, headers, frpc_version_h],
+    dependencies: dependecies,
+    include_directories: includes,
+    install: install_files,
+    version: shlib_version
+  )
+endif
 
-if install_files
+if install_files and not get_option('build_python_module')
   install_headers([headers, frpc_version_h])
 endif
 
+# the wheel needs no libfastrpc.pc
 pkg = import('pkgconfig')
-pkg.generate(
-  lib,
-  name: 'libfastrpc',
-  description: 'The seznam fastrpc library'
-)
+if not get_option('build_python_module')
+  pkg.generate(
+    lib,
+    name: 'libfastrpc',
+    description: 'The seznam fastrpc library'
+  )
+endif
 
 libfastrpc_dep = declare_dependency(
   link_with: lib,
@@ -241,53 +256,56 @@ libfastrpc_dep = declare_dependency(
 )
 meson.override_dependency('libfastrpc', libfastrpc_dep)
 
-test(
-  'test_base64',
-  executable(
+# the wheel has neither the tests nor the conformance runner
+if not get_option('build_python_module')
+  test(
     'test_base64',
-    'test/base64.cc',
-    include_directories: [includes],
-    link_with: lib,
-    dependencies: dependecies
+    executable(
+      'test_base64',
+      'test/base64.cc',
+      include_directories: [includes],
+      link_with: lib,
+      dependencies: dependecies
+    )
   )
-)
 
-test(
-  'test_protocol',
-  executable(
+  test(
     'test_protocol',
-    'test/protocol.cc',
-    include_directories: [includes],
-    link_with: lib,
-    dependencies: dependecies
+    executable(
+      'test_protocol',
+      'test/protocol.cc',
+      include_directories: [includes],
+      link_with: lib,
+      dependencies: dependecies
+    )
   )
-)
 
-test(
-  'test_marshallers',
-  executable(
+  test(
     'test_marshallers',
-    'test/marshallers.cc',
-    include_directories: [includes],
-    link_with: lib,
-    dependencies: dependecies
-  ),
-  args: ['testfile', meson.current_source_dir() + '/test/frpc.tests']
-)
-
-# Runner for the FastRPC conformance vectors (email/fastrpc-conformance).
-# Optional, so that projects using libfastrpc as a subproject do not need
-# nlohmann_json.
-nlohmann_json_dep = dependency('nlohmann_json', required: false)
-if nlohmann_json_dep.found()
-  executable(
-    'conformance-runner',
-    'test/conformance-runner.cc',
-    include_directories: [includes],
-    cpp_args: '-DLIBFASTRPC_VERSION="' + meson.project_version() + '"',
-    link_with: lib,
-    dependencies: [dependecies, nlohmann_json_dep]
+    executable(
+      'test_marshallers',
+      'test/marshallers.cc',
+      include_directories: [includes],
+      link_with: lib,
+      dependencies: dependecies
+    ),
+    args: ['testfile', meson.current_source_dir() + '/test/frpc.tests']
   )
+
+  # Runner for the FastRPC conformance vectors (email/fastrpc-conformance).
+  # Optional, so that projects using libfastrpc as a subproject do not need
+  # nlohmann_json.
+  nlohmann_json_dep = dependency('nlohmann_json', required: false)
+  if nlohmann_json_dep.found()
+    executable(
+      'conformance-runner',
+      'test/conformance-runner.cc',
+      include_directories: [includes],
+      cpp_args: '-DLIBFASTRPC_VERSION="' + meson.project_version() + '"',
+      link_with: lib,
+      dependencies: [dependecies, nlohmann_json_dep]
+    )
+  endif
 endif
 
 clang_tidy = find_program('clang-tidy', required: false)
@@ -322,4 +340,42 @@ if (get_option('docs'))
     configuration: conf_data
   )
   run_target('docs', command: [doxygen, doxyfile])
+endif
+
+if get_option('build_python_module')
+  py3 = import('python').find_installation('python3')
+
+  py3.extension_module(
+    '_fastrpc',
+    sources: [
+      'python/fastrpcmodule.cc',
+      'python/pyerrors.cc',
+      'python/pythonbuilder.cc',
+      'python/pythonfeeder.cc',
+      'python/pythonserver.cc',
+    ],
+    dependencies: dependecies,
+    include_directories: includes,
+    link_with: lib,
+    install: true,
+  )
+
+  # pure: false puts the package next to the extension (platlib), so
+  # `import fastrpc` and `import _fastrpc` both work
+  py3.install_sources(
+    ['python/fastrpc/__init__.py'],
+    subdir: 'fastrpc',
+    pure: false,
+  )
+
+  py3.install_sources(
+    [
+      'python/fastrpc/handler/__init__.py',
+      'python/fastrpc/handler/aiohttp.py',
+      'python/fastrpc/handler/flask.py',
+      'python/fastrpc/handler/tornado.py',
+    ],
+    subdir: 'fastrpc/handler',
+    pure: false,
+  )
 endif

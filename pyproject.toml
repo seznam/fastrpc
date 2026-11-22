@@ -1,0 +1,28 @@
+[project]
+name = "szn-fastrpc"
+version = "8.2.14"
+description = "FastRPC -- Fast RPC library compatible with XML-RPC"
+readme = "python/README.md"
+authors = [
+    { name = "Miroslav Talášek", email = "miroslav.talasek@firma.seznam.cz" }
+]
+requires-python = ">=3.9"
+
+[build-system]
+requires = ["meson-python>=0.14", "meson>=1.1"]
+build-backend = "mesonpy"
+
+[tool.meson-python.args]
+setup = ['-Dbuild_python_module=true']
+# at most 4 jobs: the core is compiled again for the module (memory of runners)
+compile = ['-j4']
+
+[tool.cibuildwheel]
+build = "cp39-* cp310-* cp311-* cp312-* cp313-* cp314-* cp315-*"
+skip = "*_ppc64le *_i686 *_s390x *_aarch64 *-musllinux*"
+
+[tool.cibuildwheel.linux]
+# the image must contain libxml2-devel (not verified); auditwheel bundles
+# libxml2.so into the wheel
+manylinux-x86_64-image = "docker.ops.iszn.cz/email-dev/manylinux:latest"
+environment = { CIBW_BUILD_VERBOSITY = "0", LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH" }
