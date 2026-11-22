@@ -8,23 +8,17 @@ It's very simple to port project from xmlrpclib to fastrpc.
 
 ## Installation
 
-The binary fastrpc package needs to be installed first.
-See the [installation instructions](../README.md#installation).
-
-[AUR package](https://aur.archlinux.org/packages/python-fastrpc-git/) is available for Arch Linux distribution. The package can be installed using setuptools for other platforms:
+The module is shipped as the wheel `szn-fastrpc` in the internal Python
+package index (pypi.repo.ops.iszn.cz, already set as the pip index in our
+environments):
 
 ```bash
-git clone https://github.com/seznam/fastrpc.git
-cd fastrpc/python
-
-sudo python setup.py install
+pip install szn-fastrpc
 ```
 
-If you have `gcc` version less than 6.0, you need to pass flag `-std=c++11`:
-
-```
-CXXFLAGS='-std=c++11' CFLAGS='-std=c++11' CPPFLAGS='-std=c++11' sudo python setup.py install
-```
+The wheels contain the compiled module and the bundled libfastrpc, so no
+system fastrpc package is needed. Supported: Python >= 3.9, Linux x86_64
+(manylinux_2_28).
 
 ## Usage
 
@@ -62,3 +56,32 @@ while True:
 For more specific needs, one can also use `loads` and `dumps` functions for converting the data between FastRPC/XML-RPC structures and Python objects and thus can create its own handler.
 
 See [Python examples](https://github.com/seznam/fastrpc/tree/master/python/example) for more.
+
+## Building and releasing wheels (manual)
+
+The version is the static `version` in the root `pyproject.toml`. It must be
+equal to the core version in the root `meson.build`.
+
+Run from the repository root (the wheel build needs docker):
+
+```bash
+python3 -m build --sdist
+cibuildwheel --platform linux --config-file pyproject.toml
+twine upload dist/* wheelhouse/* -r pypiops
+```
+
+### Running the tests
+
+Install the wheel into a clean virtual environment together with pytest and
+run the tests from the repository root:
+
+```bash
+python3 -m venv /tmp/venv
+/tmp/venv/bin/pip install pytest wheelhouse/szn_fastrpc-*.whl
+/tmp/venv/bin/pytest python/test
+```
+
+Use the `pytest` command directly: `python -m pytest` would add the current
+directory to `sys.path`. `python/pytest.ini` selects the importlib import mode,
+so the source directory `python/fastrpc` (it has no compiled module) never
+shadows the installed wheel.
