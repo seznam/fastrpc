@@ -22,7 +22,9 @@ build = "cp39-* cp310-* cp311-* cp312-* cp313-* cp314-* cp315-*"
 skip = "*_ppc64le *_i686 *_s390x *_aarch64 *-musllinux*"
 
 [tool.cibuildwheel.linux]
-# the image must contain libxml2-devel (not verified); auditwheel bundles
-# libxml2.so into the wheel
+# the image has no libxml2-devel (meson: Dependency "libxml-2.0" not found),
+# so it is installed before each build; auditwheel then bundles libxml2.so
+# into the wheel
+before-build = "dnf install -y libxml2-devel || yum install -y libxml2-devel"
 manylinux-x86_64-image = "docker.ops.iszn.cz/email-dev/manylinux:latest"
 environment = { CIBW_BUILD_VERBOSITY = "0", LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH" }
