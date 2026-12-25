@@ -81,7 +81,7 @@ public:
         @brief create marshaller object with contentType
         @param contentType is an content type
             @li @b XML_RPC - create xml marshaller
-            @li @b BINARY_RPC create binary marshaler
+            @li @b BINARY_RPC create binary marshaller
 
         @param dataBuilder is abstract object used to build data tree
         @return reference to new unMarshaller
@@ -94,7 +94,7 @@ public:
         @brief create marshaller object with contentType
         @param contentType is an content type
             @li @b XML_RPC - create xml marshaller
-            @li @b BINARY_RPC create binary marshaler
+            @li @b BINARY_RPC create binary marshaller
 
         @param dataBuilder is abstract object used to build data tree
         @param path uri path

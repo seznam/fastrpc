@@ -132,7 +132,7 @@ public:
     }
 
     /**
-    * @brief says to HTTP client that all data was writed
+    * @brief says to HTTP client that all data was written
     *
     */
     virtual void flush();

@@ -171,7 +171,7 @@ public:
     /**
         @brief Insert Value_t to Struct_t with key
         @param value is is new pair Struct_t::pair(std::string key, Value_t* value)
-        @return Struct_t& reference with apended value
+        @return Struct_t& reference with appended value
     */
     Struct_t& append(const pair &value);
 
@@ -179,7 +179,7 @@ public:
         @brief Insert Value_t to Struct_t with key
         @param key is reference to Struct_t::key_type
         @param value is reference to new Value_t
-        @return Struct_t& reference with apended value
+        @return Struct_t& reference with appended value
     */
     Struct_t& append(const key_type &key, const Value_t &value);
 
@@ -259,19 +259,19 @@ protected:
     using Value_t::operator[];
 
     /**
-        @brief Costructor empty Struct_t
+        @brief Constructor empty Struct_t
         @param pool is a reference to Pool_t used for allocating
     */
     Struct_t();
     /**          1
-        @brief Costructor of Struct_t with one item
+        @brief Constructor of Struct_t with one item
         @param pool is a reference to Pool_t used for allocating
         @param key is reference to Struct_t::key_type
         @param value is reference to new Value_t
     */
     Struct_t(const std::string &key, const Value_t &value);
     /**
-        @brief Costructor of Struct_t  with one item
+        @brief Constructor of Struct_t  with one item
         @param pool is a reference to Pool_t used for allocating
         @param value is new pair Struct_t::pair(std::string key, Value_t* value)
     */

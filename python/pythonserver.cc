@@ -493,7 +493,7 @@ namespace {
                                   const std::string &name = "");
 
         /**
-         * @brief says to server that all data was writed
+         * @brief says to server that all data was written
          *
          */
         virtual void flush();
