@@ -154,7 +154,7 @@ public:
     void reserve(size_type size);
 
     /**
-       @brief return cacacity of Array_t
+       @brief return capacity of Array_t
        @return size_type capacity of Array_t
     */
 
@@ -169,7 +169,7 @@ public:
     /**
         @brief append Value_t to end of Array_t
         @param value is new Value_t
-        @return Array_t& reference with apended value
+        @return Array_t& reference with appended value
     */
     Array_t &append(const Value_t &value);
 
@@ -204,18 +204,18 @@ protected:
     using Value_t::operator[];
 
     /**
-        @brief Costructor empty Array_t
+        @brief Constructor empty Array_t
     */
     Array_t();
 
     /**
-        @brief Costructor Array_t with reserved size
+        @brief Constructor Array_t with reserved size
         @param size to reserve
     */
     explicit Array_t(size_type size);
 
     /**
-        @brief Costructor Array_t with one Value_t item
+        @brief Constructor Array_t with one Value_t item
         @param item  is a new item
     */
     explicit Array_t(const Value_t &item);

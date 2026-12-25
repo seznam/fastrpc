@@ -95,7 +95,7 @@ private:
     Double_t();
 
     /**
-    @brief Costructor from double number
+    @brief Constructor from double number
     @param pool is a reference to Pool_t used for allocating
     @param value  is a double value
     */

@@ -62,13 +62,13 @@ public:
 
         /**
             @brief Constructor of config class - compatible constructor.
-            @param readTimeout - it is the read timeout in miliseconds
-                                used in read data from the scoket
+            @param readTimeout - it is the read timeout in milliseconds
+                                used to read data from the socket
             @param writeTimeout - it is the write timeout
-                                 used in wite data to the socket
+                                 used to write data to the socket
             @param keepAlive -  it is keep alive connection parameter
             @param useBinary - allow or disallow binary protocol
-            @param maxKeepalive - mas request on keep alive
+            @param maxKeepalive - max requests on keep alive
             @param introspectionEnabled see MethodRegistry_t
             @param callbacks pointer to callback class for logging
             @param path uri path
@@ -87,13 +87,13 @@ public:
 
         /**
             @brief Constructor of config class
-            @param readTimeout - it is the read timeout in miliseconds
-                                used in read data from the scoket
+            @param readTimeout - it is the read timeout in milliseconds
+                                used to read data from the socket
             @param writeTimeout - it is the write timeout
-                                 used in wite data to the socket
+                                 used to write data to the socket
             @param keepAlive -  it is keep alive connection parameter
             @param useBinary - allow or disallow binary protocol
-            @param maxKeepalive - mas request on keep alive
+            @param maxKeepalive - max requests on keep alive
             @param introspectionEnabled see MethodRegistry_t
             @param callbacks pointer to callback class for logging
             @param path uri path
@@ -180,7 +180,7 @@ private:
     void readRequest(DataBuilder_t &builder,
                      HTTPHeader_t &headersIn);
     /**
-    * @brief says to server that all data was writed
+    * @brief says to server that all data was written
     *
     */
     void flush() override;

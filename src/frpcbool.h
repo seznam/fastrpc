@@ -95,7 +95,7 @@ private :
     Bool_t() = default;
 
     /**
-        @brief Costructor from bool value
+        @brief Constructor from bool value
         @param pool is a reference to Pool_t used for allocating
         @param boolean  is a bool value
     */

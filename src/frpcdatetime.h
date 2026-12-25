@@ -120,8 +120,8 @@ public:
     */
     int16_t getDayOfWeek() const;
     /**
-        @brief  Return true if datetime have save light day.
-        @return true if datetime have is save light day.
+        @brief  Return true if datetime is in daylight saving time.
+        @return true if datetime is in daylight saving time.
     */
     bool isSaveLightDay() const;
 

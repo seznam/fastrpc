@@ -60,20 +60,20 @@ public:
     virtual ~Marshaller_t();
 
     /**
-        @brief Marshall a sturct  member
+        @brief Marshall a struct member
         @param memberName pointer to struct's member name must ending with special character "\0"
-        @param size size of member name. Second variant of method obtain size with using strlen()
+        @param size size of member name. Second variant of method obtains size using strlen()
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packStructMember(const char* memberName, unsigned int size ) = 0;
     void packStructMember(const char* memberName);
     /**
-        @brief Marshall an arrray type
+        @brief Marshall an array type
         @param numOfItems  - is count of items in array type
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packArray(unsigned int numOfItems) = 0;
@@ -82,7 +82,7 @@ public:
         @param value pointer to binary data
         @param size size of binary data
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packBinary(const char* value, unsigned int size) = 0;
@@ -90,7 +90,7 @@ public:
         @brief Marshall an bool type
         @param value  - is a boolean value which be marshalled
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packBool(bool value) = 0;
@@ -108,7 +108,7 @@ public:
         @param unixTime - unix timestamp if exists else -1
         @param timeZone - timezone
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
 
@@ -120,7 +120,7 @@ public:
         @brief Marshall a double type
         @param value -is a double value which be marshalled
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packDouble(double value) = 0;
@@ -128,15 +128,15 @@ public:
         @brief Marshall an int type
         @param value -is a long value which be marshalled
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packInt(Int_t::value_type value) = 0;
     /**
         @brief Marshall a string  type
         @param value pointer to string data must ending with special character "\0"
-        @param size size of string data. Second variant of method obtain size with using strlen()
-        If marshaller is create as binary  using method Binary(FastRPC)
+        @param size size of string data. Second variant of method obtains size using strlen()
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packString(const char* value, unsigned  int size) = 0;
@@ -145,7 +145,7 @@ public:
         @brief Marshall an struct type
         @param numOfMembers  - is count of members in struct type
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packStruct(unsigned int numOfMembers) = 0;
@@ -153,9 +153,9 @@ public:
         @brief Marshall a fault message
         @param errNumber is error number
         @param errMsg pointer to message must ending with special character "\0"
-        @param size size of message. Second variant of method obtain size with using strlen()
+        @param size size of message. Second variant of method obtains size using strlen()
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packFault(int errNumber, const char* errMsg, unsigned int size) = 0;
@@ -163,9 +163,9 @@ public:
     /**
         @brief Marshall a method call
         @param methodName pointer to method name must ending with special character "\0"
-        @param size size of message. Second variant of method obtain size with using strlen()
+        @param size size of message. Second variant of method obtains size using strlen()
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packMethodCall(const char* methodName, unsigned int size) = 0;
@@ -174,7 +174,7 @@ public:
         @brief Marshall a method response
 
 
-        If marshaller is create as binary  using method Binary(FastRPC)
+        If marshaller is created as binary  using method Binary(FastRPC)
         or if created as XML using method XML(Xml-RPC)
     */
     virtual void packMethodResponse() = 0;
@@ -188,7 +188,7 @@ public:
         @brief create marshaller object with contentType
         @param contentType is an content type
             @li @b XML - create xml marshaller
-            @li @b BINARY create binary marshaler
+            @li @b BINARY create binary marshaller
         @param writer is a object which write output data
         @return reference to new marshaller
 

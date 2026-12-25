@@ -76,12 +76,12 @@ public:
         enum {ON_SUPPORT_ON_KEEP_ALIVE = 0, ON_SUPPORT, ALWAYS,NEVER};
         /**
             @brief Constructor of config class
-            @param connectTimeout - it is connection timeout in miliseconds
+            @param connectTimeout - it is connection timeout in milliseconds
                                     used in connect to the RPC server
-            @param readTimeout - it is the read timeout in miliseconds
-                                used in read data from the scoket
+            @param readTimeout - it is the read timeout in milliseconds
+                                used to read data from the socket
             @param writeTimeout - it is the write timeout
-                                 used in wite data to the socket
+                                 used to write data to the socket
             @param keepAlive -  it is keep alive connection parameter
 
             @param useBinary - says how client switching modes(XML, binary)
@@ -100,12 +100,12 @@ public:
 
         /**
             @brief Constructor of config class
-            @param connectTimeout - it is connection timeout in miliseconds
+            @param connectTimeout - it is connection timeout in milliseconds
             used in connect to the RPC server
-            @param readTimeout - it is the read timeout in miliseconds
-            used in read data from the scoket
+            @param readTimeout - it is the read timeout in milliseconds
+            used to read data from the socket
             @param writeTimeout - it is the write timeout
-            used in wite data to the socket
+            used to write data to the socket
             @param keepAlive -  it is keep alive connection parameter
 
             @param useBinary - says how client switching modes(XML, binary)

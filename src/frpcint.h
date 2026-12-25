@@ -96,7 +96,7 @@ private:
     */
     Int_t();
     /**
-    @brief Costructor from long number
+    @brief Constructor from long number
     @param pool is a reference to Pool_t used for allocating
     @param number  is an  long value
     */
